@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | HeladiTicos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">📊</span>
+        <div class="brand-text">
+          <h1>Dashboard</h1>
+          <p class="tagline">Métricas de marketing (simuladas con interacciones)</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación dashboard">
+        <a href="index.html">← Volver</a>
+        <button class="btn ghost" onclick="resetAnalytics()">Reiniciar datos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash">
+    <section class="section">
+      <div class="section-head">
+        <h3>Resumen</h3>
+        <p>Métricas persistentes: visitas, leads, clicks de promo, carrito y compras simuladas.</p>
+      </div>
+
+      <div class="dash-grid">
+        <div class="stat">
+          <div class="stat-label">Visitantes (visitas)</div>
+          <div class="stat-value" id="visitas">0</div>
+          <div class="stat-foot muted">Se incrementa cada vez que se abre el sitio.</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">Leads registrados</div>
+          <div class="stat-value" id="leads">0</div>
+          <div class="stat-foot muted">Captación por formulario.</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">Conversión</div>
+          <div class="stat-value" id="conversion">0%</div>
+          <div class="stat-foot muted">Leads / visitas.</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">CTR Promo</div>
+          <div class="stat-value" id="ctr">0%</div>
+          <div class="stat-foot muted">Clicks promo / visitas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="two-col">
+        <div class="cardy">
+          <h4>📈 Tendencia (últimas 10 acciones)</h4>
+          <canvas id="spark" width="600" height="180" aria-label="Gráfico de tendencia"></canvas>
+          <p class="muted small">Representa actividad reciente almacenada.</p>
+        </div>
+
+        <div class="cardy">
+          <h4>🍧 Top sabores por interés</h4>
+          <div id="topSabores" class="top-list"></div>
+          <p class="muted small">Se alimenta de clicks y “Agregar al carrito”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h3>Embudo (simulado)</h3>
+        <p>Útil para justificar la estrategia de marketing digital integral.</p>
+      </div>
+
+      <div class="funnel">
+        <div class="f-step">
+          <strong id="f_visitas">0</strong>
+          <span>Visitas</span>
+        </div>
+        <div class="f-step">
+          <strong id="f_promo">0</strong>
+          <span>Clicks Promo</span>
+        </div>
+        <div class="f-step">
+          <strong id="f_cart">0</strong>
+          <span>Agregados al carrito</span>
+        </div>
+        <div class="f-step">
+          <strong id="f_leads">0</strong>
+          <span>Leads</span>
+        </div>
+        <div class="f-step">
+          <strong id="f_checkout">0</strong>
+          <span>Compras (simuladas)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

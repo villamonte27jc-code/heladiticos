@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HeladiTicos: Apretados artesanales 100% ticos. Promos semanales, sabores tropicales y entregas locales." />
+  <meta name="theme-color" content="#ff4f81" />
+  <title>HeladiTicos | Apretados 100% Ticos</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="navbar">
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🍦</span>
+        <div class="brand-text">
+          <h1>HeladiTicos</h1>
+          <p class="tagline">Apretados artesanales • 100% ticos</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#sabores">Sabores</a>
+        <a href="#promos">Promos</a>
+        <a href="#contacto" class="pill">Cupón</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+      </nav>
+
+      <button class="nav-burger" aria-label="Abrir menú" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+      <a href="#sabores" onclick="toggleMenu()">Sabores</a>
+      <a href="#promos" onclick="toggleMenu()">Promos</a>
+      <a href="#contacto" onclick="toggleMenu()">Cupón</a>
+      <a href="dashboard.html">📊 Dashboard</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <span class="badge">Nuevo • Promo semanal</span>
+
+          <h2>
+            Apretados que saben a
+            <span class="gradient-text">Costa Rica</span> 🌴
+          </h2>
+
+          <p>
+            Helados en bolsa hechos con ingredientes reales, sabores tropicales y un toque artesanal.
+            Suscríbete y recibe cupones + promos exclusivas.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn primary" onclick="abrirPromo()">
+              Ver promoción 🔥
+            </button>
+            <a class="btn ghost" href="#sabores">
+              Explorar sabores →
+            </a>
+          </div>
+
+          <div class="hero-chips" aria-label="Beneficios">
+            <span class="chip">🍍 Tropical</span>
+            <span class="chip">🧊 Súper frío</span>
+            <span class="chip">💗 Artesanal</span>
+            <span class="chip">⚡ Entrega local</span>
+          </div>
+        </div>
+
+        <!-- IMAGEN PRINCIPAL (TU IMAGEN) -->
+        <div class="hero-right">
+          <figure class="hero-media">
+            <img
+              src="assets/heladiticosss.jpg"
+              alt="Apretados HeladiTicos: Cocoloco, Piña Colada y Fresa Limón"
+              loading="lazy"
+            />
+            <figcaption class="muted small">
+              Sabores tropicales • Cocoloco • Piña Colada • Fresa Limón
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER CAMPAÑA (MISMA IMAGEN CON OVERLAY) -->
+    <section class="section banner">
+      <div class="banner-card">
+        <img src="assets/heladiticosss.jpg" alt="Campaña Tropical HeladiTicos" loading="lazy" />
+        <div class="banner-overlay">
+          <h3>Campaña Tropical 🌴</h3>
+          <p>Promos semanales + sabores de temporada. Regístrate y recibe cupones.</p>
+          <a class="btn primary" href="#contacto">Quiero mi cupón 🎁</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SABORES -->
+    <section id="sabores" class="section">
+      <div class="section-head">
+        <h3>Sabores populares</h3>
+        <p>
+          Elige tu apretado favorito. (Simulación: esto alimenta el dashboard con “Top sabores”).
+        </p>
+      </div>
+
+      <div class="grid">
+        <!-- NUEVOS (DE TU IMAGEN) -->
+        <article class="product" onclick="trackFlavorClick('Cocoloco')">
+          <div class="icon" aria-hidden="true">🥥</div>
+          <h4>Cocoloco</h4>
+          <p>Cremoso y tropical, vibe caribeña total.</p>
+          <div class="meta">
+            <span class="pill-soft">Nuevo</span>
+            <span class="price-tag">₡800</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Cocoloco')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Piña Colada')">
+          <div class="icon" aria-hidden="true">🍍</div>
+          <h4>Piña Colada</h4>
+          <p>Piña + coco: veraniego, suave y refrescante.</p>
+          <div class="meta">
+            <span class="pill-soft">Top</span>
+            <span class="price-tag">₡850</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Piña Colada')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Fresa Limón')">
+          <div class="icon" aria-hidden="true">🍓</div>
+          <h4>Fresa Limón</h4>
+          <p>Dulce + ácido: el balance perfecto para el calor.</p>
+          <div class="meta">
+            <span class="pill-soft">Trending</span>
+            <span class="price-tag">₡800</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Fresa Limón')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <!-- CLÁSICOS -->
+        <article class="product" onclick="trackFlavorClick('Chocolate Premium')">
+          <div class="icon" aria-hidden="true">🍫</div>
+          <h4>Chocolate Premium</h4>
+          <p>Cacao intenso, cremita y final suave.</p>
+          <div class="meta">
+            <span class="pill-soft">Best seller</span>
+            <span class="price-tag">₡800</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Chocolate Premium')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Fresa Natural')">
+          <div class="icon" aria-hidden="true">🍓</div>
+          <h4>Fresa Natural</h4>
+          <p>Fruta real, dulzor perfecto.</p>
+          <div class="meta">
+            <span class="pill-soft">Tropical</span>
+            <span class="price-tag">₡750</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Fresa Natural')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Coco Caribeño')">
+          <div class="icon" aria-hidden="true">🥥</div>
+          <h4>Coco Caribeño</h4>
+          <p>Cremoso, refrescante y auténtico.</p>
+          <div class="meta">
+            <span class="pill-soft">Sin colorantes</span>
+            <span class="price-tag">₡800</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Coco Caribeño')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Piña Hierbabuena')">
+          <div class="icon" aria-hidden="true">🍍</div>
+          <h4>Piña + Hierbabuena</h4>
+          <p>Fresco, ácido y mega veraniego.</p>
+          <div class="meta">
+            <span class="pill-soft">Nuevo</span>
+            <span class="price-tag">₡750</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Piña Hierbabuena')">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="product" onclick="trackFlavorClick('Maracuyá Cream')">
+          <div class="icon" aria-hidden="true">🥭</div>
+          <h4>Maracuyá Cream</h4>
+          <p>Exótico, cremoso y súper aromático.</p>
+          <div class="meta">
+            <span class="pill-soft">Edición</span>
+            <span class="price-tag">₡700</span>
+          </div>
+          <button class="btn primary full" onclick="event.stopPropagation(); addToCart('Maracuyá Cream')">
+            Agregar al carrito
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROMOS + ESTRATEGIA -->
+    <section id="promos" class="section alt">
+      <div class="section-head">
+        <h3>Promos y estrategia digital</h3>
+        <p>
+          Simulación de una estrategia integral: contenido, SEO, redes, captación de leads y analítica.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="cardy">
+          <h4>🎯 Objetivos</h4>
+          <ul>
+            <li>Aumentar ventas en zonas cercanas con campañas semanales.</li>
+            <li>Capturar leads para cupones, fidelización y retención.</li>
+            <li>Optimizar con métricas: CTR, conversión, embudo y top sabores.</li>
+          </ul>
+          <button class="btn ghost" onclick="abrirPromo()">Abrir promo del viernes</button>
+        </div>
+
+        <div class="cardy">
+          <h4>📣 Canales digitales</h4>
+          <div class="channels">
+            <div class="channel">📸 Instagram Reels</div>
+            <div class="channel">🎵 TikTok</div>
+            <div class="channel">🔎 SEO Local</div>
+            <div class="channel">✉️ Email</div>
+            <div class="channel">🧾 Landing cupón</div>
+            <div class="channel">📊 Dashboard</div>
+          </div>
+          <p class="muted">*Todo esto se evidencia en el dashboard con data persistente (simulada).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section class="section">
+      <div class="section-head">
+        <h3>Lo que dice la gente</h3>
+        <p>Prueba social para mejorar conversión (clave en marketing).</p>
+      </div>
+
+      <div class="reviews">
+        <div class="review">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>“El Cocoloco está nivel Caribe. Súper cremoso.”</p>
+          <span>— Vale, San José</span>
+        </div>
+        <div class="review">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>“Me llegó la promo por correo y compré el mismo día.”</p>
+          <span>— Esteban, Heredia</span>
+        </div>
+        <div class="review">
+          <div class="stars" aria-hidden="true">★★★★☆</div>
+          <p>“Piña Colada es el mejor para el calor. 10/10.”</p>
+          <span>— Dani, Alajuela</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt">
+      <div class="section-head">
+        <h3>FAQ</h3>
+        <p>Resolvemos dudas para reducir fricción y aumentar conversión.</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>¿Qué es un “apretado”?</summary>
+          <p>Es un helado en bolsa típico. Se disfruta “apretando” la bolsa para subir el helado.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funcionan las promociones?</summary>
+          <p>Te registras, eliges tu sabor y canal. Te enviamos cupones y avisos semanales (simulado).</p>
+        </details>
+        <details>
+          <summary>¿Dónde veo métricas?</summary>
+          <p>En el Dashboard. Verás visitas, leads, conversión, CTR promo, embudo y top sabores.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACTO / LEAD MAGNET -->
+    <section id="contacto" class="section contact">
+      <div class="contact-card">
+        <div>
+          <h3>Recibe promociones 🍨</h3>
+          <p>Regístrate y obtén un cupón de bienvenida. (Esto alimenta el CRM simulado).</p>
+        </div>
+
+        <form class="form" onsubmit="registrarLead(event)">
+          <div class="row">
+            <label>
+              Nombre
+              <input id="nombre" placeholder="Tu nombre" autocomplete="name" required />
+            </label>
+
+            <label>
+              Correo
+              <input id="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Sabor favorito
+              <select id="preferencia" required>
+                <option value="" disabled selected>Selecciona</option>
+                <option>Cocoloco</option>
+                <option>Piña Colada</option>
+                <option>Fresa Limón</option>
+                <option>Chocolate Premium</option>
+                <option>Fresa Natural</option>
+                <option>Coco Caribeño</option>
+                <option>Piña + Hierbabuena</option>
+                <option>Maracuyá Cream</option>
+              </select>
+            </label>
+
+            <label>
+              ¿Cómo prefieres recibir promos?
+              <select id="canal" required>
+                <option value="" disabled selected>Selecciona</option>
+                <option>Email</option>
+                <option>WhatsApp</option>
+                <option>Instagram</option>
+                <option>TikTok</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="btn primary full" type="submit">
+            Registrarme y recibir cupón 🎁
+          </button>
+
+          <p id="mensaje" class="success"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART FLOAT -->
+  <button class="cart-fab" onclick="openCart()" aria-label="Abrir carrito">
+    🛒 <span id="cartCount" class="cart-count">0</span>
+  </button>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h4>Tu carrito</h4>
+      <button class="icon-btn" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">₡0</strong>
+      </div>
+      <button class="btn primary full" onclick="checkout()">
+        Simular compra ✅
+      </button>
+      <p class="muted small">*Simulación académica (no pagos reales).</p>
+    </div>
+  </aside>
+
+  <!-- PROMO MODAL -->
+  <div id="promoModal" class="modal" aria-hidden="true" role="dialog" aria-label="Promoción">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h4>🎉 Promo HeladiViernes</h4>
+        <button class="icon-btn" onclick="cerrarPromo()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p>
+        <strong>2x1</strong> en apretados todos los viernes.
+        Usa este cupón en tu compra simulada:
+      </p>
+
+      <div class="coupon">
+        <code id="couponCode">APRETADO2X1</code>
+        <button class="btn mini" onclick="copyCoupon()">Copiar</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn primary" onclick="cerrarPromo(); document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+          Quiero recibir promos ✉️
+        </button>
+        <button class="btn ghost" onclick="cerrarPromo()">Luego</button>
+      </div>
+
+      <p class="muted small">*El dashboard registra este evento como “Promo Click (CTR)”.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>HeladiTicos</h4>
+        <p class="muted">Apretados artesanales inspirados en sabores ticos.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#sabores">Sabores</a>
+        <a href="#promos">Promos</a>
+        <a href="#contacto">Cupón</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="footer-badge">
+        <span class="pill-soft">Proyecto Integrador: Diseño de una Plataforma de Marketing Digital para una Pymes local </span>
+        <span class="muted small">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
